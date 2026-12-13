@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131b">
+<title>الأرشيف الشامل | معسكر القرش</title>
+<style>
+:root{
+  --bg:#07131b;
+  --panel:#10232e;
+  --panel2:#142d39;
+  --cyan:#62e5e0;
+  --gold:#e8c77b;
+  --text:#edf7f6;
+  --muted:#a9c0c4;
+  --line:#294650;
+  --danger:#e07a7a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 15% 0,#163747 0,transparent 38%),var(--bg);
+  color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9;
+}
+header{
+  padding:22px 16px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+  background:#0a1b24;
+  position:relative;
+  z-index:1;
+}
+h1,h2,h3{line-height:1.5}
+h1{color:var(--gold);margin:5px 0;font-size:clamp(24px,5vw,38px)}
+.sub{color:var(--muted)}
+nav{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:14px auto 4px;
+  max-width:980px;
+}
+button,.tab{
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:var(--text);
+  padding:9px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font:inherit;
+  transition:0.2s;
+}
+button:hover,.tab:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+button:active{transform:scale(0.97)}
+main{
+  max-width:1200px;
+  margin:20px auto 32px;
+  padding:0 18px;
+}
+.page{
+  display:none;
+  background:linear-gradient(145deg,#10232e,#0b1b24);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:clamp(22px,5vw,42px);
+  margin:0 auto 22px;
+  box-shadow:0 16px 50px #0004;
+  max-width:1100px;
+  min-height:58vh;
+  font-size:17px;
+  line-height:2;
+}
+.page.active{display:block}
+h2{color:var(--cyan);margin-top:0}
+.gold{color:var(--gold)}
+.cover{text-align:center;padding:55px 20px}
+.cover .seal{font-size:48px;color:var(--gold)}
+.cover h2{font-size:clamp(23px,4vw,34px)}
+.meta{color:var(--muted);margin:8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
+}
+.tile{
+  background:#0b1b24;
+  border:1px solid var(--line);
+  padding:15px;
+  border-radius:15px;
+  transition:0.2s;
+}
+.tile:hover{border-color:var(--cyan)}
+.tile h3{color:var(--gold);margin:0 0 7px}
+.quote{
+  border-right:3px solid var(--gold);
+  padding:8px 15px;
+  background:#ffffff08;
+  color:#dce9e8;
+  margin:18px 0;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  font-size:14px;
+}
+.controls{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:14px 0;
+  justify-content:center;
+}
+.small{font-size:13px;color:var(--muted)}
+input,textarea,select{
+  width:100%;
+  padding:11px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#081820;
+  color:var(--text);
+  font:inherit;
+  margin:5px 0 12px;
+}
+textarea{min-height:90px}
+#login{
+  max-width:460px;
+  margin:12vh auto;
+  padding:28px 25px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 12px 40px #0005;
+}
+#app{display:none}
+.pill{
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid #806b3e;
+  padding:3px 10px;
+  border-radius:30px;
+  font-size:13px;
+}
+.danger{color:var(--danger)}
+.success{color:#7dcea0}
+@media print{
+  header,nav,.controls,#login,footer,.no-print{display:none!important}
+  body{background:white;color:#111}
+  .page{display:block!important;box-shadow:none;border:0;color:#111;break-after:page}
+  .page h2,.page h3{color:#174b57}
+  .sub,.meta,.small{color:#333}
+}
+</style>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<section id="login">
+  <div class="seal" style="font-size:42px;color:var(--gold)">✦</div>
+  <h1>أرشيف معسكر القرش</h1>
+  <p class="sub">بوابة التوثيق والذكريات والأنشطة</p>
+  
+  <label for="pass">كلمة المرور</label>
+  <input id="pass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+  
+  <button onclick="login()" style="width:100%;margin-top:8px">دخول الأرشيف</button>
+  
+  <p id="loginMsg" class="small" style="min-height:22px"></p>
+  <p class="small" style="margin-top:18px;opacity:0.7">هذا أرشيف توثيقي تعليمي خاص</p>
+</section>
+
+<!-- التطبيق الرئيسي -->
+<div id="app">
+  <header>
+    <div class="pill">أرشيف توثيقي تعليمي</div>
+    <h1>معسكر القرش</h1>
+    <div class="sub">رحلة اكتشاف الذات ونوافذ الشخصية</div>
+    
+    <nav>
+      <button onclick="showPage(0)">الغلاف</button>
+      <button onclick="showPage(1)">اكتشف ذاتك</button>
+      <button onclick="showPage(2)">نوافذ الشخصية</button>
+      <button onclick="showPage(3)">تنمية الشخصية</button>
+      <button onclick="showPage(4)">خريطة الوعي</button>
+      <button onclick="showPage(5)">ذكريات المعسكر</button>
+      <button onclick="showPage(6)">قراءة تاريخية نقدية</button>
+      <button onclick="showPage(7)">دفتر التوثيق</button>
+    </nav>
+    
+    <div class="controls no-print">
+      <button id="musicBtn" onclick="toggleMusic()">▶ تشغيل الموسيقى الهادئة</button>
+      <button onclick="changeVolume(-0.1)">خفض الصوت</button>
+      <button onclick="changeVolume(0.1)">رفع الصوت</button>
+      <span id="clock" class="small"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 0. الغلاف -->
+    <section class="page active cover">
+      <div class="seal">✦ ✧ ✦</div>
+      <h2>ملف توثيق أنشطة معسكر القرش</h2>
+      <h2 class="gold">رحلة اكتشاف الذات ونوافذ الشخصية</h2>
+      <p class="meta">إعداد وتطوير: <strong>ياسمين رضا الفار</strong></p>
+      <p class="meta">طالب بالصف الثاني الثانوي</p>
+      <p class="meta">القصاصين الثانوية المشتركة</p>
+      <p class="meta">معسكر القرش – محافظة الإسماعيلية</p>
+      <p class="meta">برنامج مودة وجونيوس – وزارة التضامن الاجتماعي</p>
+      <div class="quote">توثيق للتجربة، وتقدير للتعلم، واحتفاء بالعمل الجماعي.</div>
+    </section>
+
+    <!-- 1. اكتشف ذاتك -->
+    <section class="page">
+      <h2>الصفحة الأولى: نشاط «اكتشف ذاتك»</h2>
+      <p>يهدف النشاط إلى تشجيع المشاركين على التأمل في اختياراتهم والتعبير عن أفكارهم ومشاعرهم، والاستماع إلى وجهات نظر الآخرين. عُرضت مجموعة من الكلمات، ثم اختار كل مشارك كلمة وشرح سبب اختياره وما ترمز إليه بالنسبة له.</p>
+      
+      <div class="grid">
+        <div class="tile"><h3>الشمس</h3><p>قد ترمز إلى الأمل والطاقة والبدايات الجديدة.</p></div>
+        <div class="tile"><h3>النهر</h3><p>قد يعبّر عن الاستمرار والتجدد والمرونة.</p></div>
+        <div class="tile"><h3>الكرسي</h3><p>قد يرتبط بالراحة والاستقرار وتحمل المسؤولية.</p></div>
+        <div class="tile"><h3>الكمبيوتر</h3><p>قد يرمز إلى المعرفة والتعلم وحل المشكلات.</p></div>
+        <div class="tile"><h3>القلم</h3><p>قد يعبّر عن التعبير والإبداع وتسجيل الأفكار.</p></div>
+        <div class="tile"><h3>الحصان</h3><p>قد يرمز إلى القوة والحركة والإصرار.</p></div>
+        <div class="tile"><h3>الوردة</h3><p>قد تعبّر عن الجمال واللطف والاهتمام.</p></div>
+        <div class="tile"><h3>البحر</h3><p>قد يرمز إلى الاتساع والهدوء واكتشاف المجهول.</p></div>
+      </div>
+      
+      <p class="small">ملاحظة: هذا نشاط تأملي وتفاعلي، وليس اختبارًا علميًا لتشخيص الشخصية أو الحكم على الآخرين.</p>
+    </section>
+
+    <!-- 2. نوافذ الشخصية -->
+    <section class="page">
+      <h2>الصفحة الثانية: نوافذ الشخصية</h2>
+      <p>الشخصية الإنسانية متعددة الجوانب، ولا يمكن فهمها من صفة واحدة. يساعدنا النظر إلى النوافذ المختلفة على تكوين صورة أكثر توازنًا عن أنفسنا.</p>
+      
+      <div class="grid">
+        <div class="tile"><h3>النافذة الجسدية</h3><p>الاهتمام بالصحة والنوم والحركة والعادات اليومية السليمة.</p></div>
+        <div class="tile"><h3>النافذة العقلية</h3><p>التفكير والتعلم والفضول والقدرة على التحليل وحل المشكلات.</p></div>
+        <div class="tile"><h3>النافذة النفسية</h3><p>فهم المشاعر والتعبير عنها والتعامل مع الضغوط بطريقة متوازنة.</p></div>
+        <div class="tile"><h3>النافذة الاجتماعية</h3><p>التواصل والاحترام والتعاون وتكوين علاقات صحية.</p></div>
+        <div class="tile"><h3>نافذة القيم والروح</h3><p>المبادئ والضمير والمعنى والالتزام بالقيم الإيجابية.</p></div>
+      </div>
+    </section>
+
+    <!-- 3. تنمية الشخصية -->
+    <section class="page">
+      <h2>الصفحة الثالثة: كيف ننمّي نوافذ الشخصية؟</h2>
+      <ul>
+        <li><strong class="gold">الجسدية:</strong> تنظيم النوم، والغذاء المتوازن، والحركة المناسبة.</li>
+        <li><strong class="gold">العقلية:</strong> القراءة، وتعلم مهارة جديدة، وطرح الأسئلة، والتفكير النقدي.</li>
+        <li><strong class="gold">النفسية:</strong> تسمية المشاعر، وطلب الدعم عند الحاجة، والتعامل مع الأخطاء باعتبارها فرصًا للتعلم.</li>
+        <li><strong class="gold">الاجتماعية:</strong> حسن الاستماع، واحترام الاختلاف، والعمل ضمن فريق.</li>
+        <li><strong class="gold">القيم والروح:</strong> الصدق، والأمانة، والرحمة، ومراجعة السلوك والنية.</li>
+      </ul>
+      
+      <div class="quote">الشخصية المتوازنة لا تعني الكمال، بل تعني الوعي بالنقاط التي نمتلكها والعمل بهدوء على تطوير ما يحتاج إلى تحسين.</div>
+      
+      <p>يمكن التعبير عن الفكرة بصورة مبسطة:</p>
+      <p class="gold"><strong>شخصية متوازنة = وعي بالذات + تعلم مستمر + قيم إيجابية + علاقات صحية</strong></p>
+    </section>
+
+    <!-- 4. خريطة الوعي -->
+    <section class="page">
+      <h2>الصفحة الرابعة: خريطة الوعي بالذات</h2>
+      <ol>
+        <li><strong>البداية:</strong> تحديد هدف النشاط والاستعداد للمشاركة.</li>
+        <li><strong>المرآة:</strong> التفكير في نقاط القوة والجوانب التي نرغب في تطويرها.</li>
+        <li><strong>طبقات البصل:</strong> التدرج من المظهر الخارجي إلى الأفكار والمشاعر والقيم والدوافع.</li>
+        <li><strong>نوافذ الشخصية:</strong> مراجعة الجوانب الجسدية والعقلية والنفسية والاجتماعية والقيمية.</li>
+        <li><strong>إشارة المرور:</strong> الأحمر للتوقف عند الانفعال، والأصفر للتفكير، والأخضر للتصرف بعد اختيار مناسب.</li>
+        <li><strong>المراجعة:</strong> تحديد خطوة عملية صغيرة يمكن تنفيذها بعد النشاط.</li>
+        <li><strong>النهاية:</strong> مشاركة ما تعلمناه وتقدير جهود المجموعة.</li>
+      </ol>
+    </section>
+
+    <!-- 5. ذكريات المعسكر -->
+    <section class="page">
+      <h2>الصفحة الخامسة: ذكريات من رحلة المعسكر</h2>
+      <p>بدأت الرحلة من بلدنا إلى الجيزة بالحافلة، ثم واصلنا الطريق من الجيزة إلى الإسماعيلية. وصلنا بسلام، وكان الاستقبال طيبًا ودافئًا، فخفّف ذلك من رهبة المكان الجديد.</p>
+      <p>في البداية كان الشعور مزيجًا من الحماس والتردد؛ لم أكن أعرف الموجودين جيدًا، لكن مع مرور الوقت بدأنا نتعارف، وأصبح التعامل أسهل، وتحولت الوجوه الجديدة إلى زملاء تجمعنا بهم مواقف وذكريات.</p>
+      <p>ومن المواقف الطريفة التي لا تُنسى إطلالة الملابس الصفراء التي شبّهها البعض بالموزة، مع الإيشارب والحقيبة؛ موقف بسيط أضاف جوًا من المرح والضحك.</p>
+      <p>كانت الأيام الثلاثة مليئة بالتعلم والمشاركة والتجارب الجميلة. لم تكن الرحلة مجرد انتقال من مكان إلى آخر، بل كانت فرصة للتعرف على أشخاص جدد، واكتساب خبرات، واكتشاف جوانب مختلفة من الذات.</p>
+      
+      <div class="quote">كل الشكر والتقدير لفريق عمل مودة، وفريق التربية والتعليم، ولكل من ساهم في تنظيم هذه التجربة.</div>
+      
+      <p class="gold"><strong>إعداد وتوثيق: ياسمين رضا الفار</strong></p>
+    </section>
+
+    <!-- 6. قراءة تاريخية نقدية -->
+    <section class="page">
+      <h2>الصفحة السادسة: قراءة تاريخية نقدية – الدعاية النازية</h2>
+      <p>يتناول هذا القسم هتلر والنازية من منظور تاريخي وتعليمي نقدي، بهدف فهم كيف يمكن للدعاية السياسية والخطاب المتطرف أن يؤثرا في المجتمعات، وليس بهدف تمجيدهما أو إعادة نشر دعايتهما.</p>
+      
+      <div class="grid">
+        <div class="tile"><h3>السياق التاريخي</h3><p>صعد الحزب النازي في ألمانيا في فترة اتسمت بأزمات سياسية واقتصادية واجتماعية بعد الحرب العالمية الأولى.</p></div>
+        <div class="tile"><h3>أساليب الدعاية</h3><p>اعتمدت الدعاية النازية على التكرار والشعارات وإثارة الخوف وصناعة عدوّ وتحويل القائد إلى رمز مبالغ فيه.</p></div>
+        <div class="tile"><h3>النتائج</h3><p>أسهمت الأيديولوجيا العنصرية والاستبدادية في الاضطهاد والحرب والجرائم الجماعية، ومنها المحرقة.</p></div>
+        <div class="tile"><h3>درس اليوم</h3><p>من المهم التحقق من المصادر، ومقارنة الروايات، ورفض العنصرية والتحريض، وعدم الخلط بين قوة الإلقاء وصحة الأفكار.</p></div>
+      </div>
+      
+      <h3 class="gold">كيف نحلل أي خطاب سياسي؟</h3>
+      <ol>
+        <li>من المتحدث؟ وما الظروف التاريخية؟</li>
+        <li>ما الادعاءات التي يقدمها؟ وهل توجد أدلة مستقلة عليها؟</li>
+        <li>هل يستخدم التخويف أو التعميم أو تحميل جماعة كاملة المسؤولية؟</li>
+        <li>من المستفيد من الرسالة؟ وما الأصوات التي يحاول إسكاتها؟</li>
+      </ol>
+      
+      <p class="small">لا يتضمن الأرشيف تسجيلات دعائية أو خطابات تمجيدية. يمكن دراسة الوثائق التاريخية في سياقها النقدي بالرجوع إلى مصادر تعليمية موثوقة عن الحرب العالمية الثانية والمحرقة.</p>
+    </section>
+
+    <!-- 7. دفتر التوثيق -->
+    <section class="page">
+      <h2>الصفحة السابعة: دفتر التوثيق الشخصي</h2>
+      <p>أضف ملاحظاتك وذكرياتك وأنشطتك. تُحفظ البيانات محليًا في المتصفح على هذا الجهاز.</p>
+      
+      <label>نوع السجل</label>
+      <select id="kind">
+        <option>ذكرى</option>
+        <option>نشاط</option>
+        <option>مشارك</option>
+        <option>ملاحظة</option>
+      </select>
+      
+      <label>العنوان</label>
+      <input id="recordTitle" placeholder="عنوان مختصر">
+      
+      <label>التفاصيل</label>
+      <textarea id="recordBody" placeholder="اكتب التفاصيل هنا..."></textarea>
+      
+      <div class="controls">
+        <button onclick="addRecord()">حفظ السجل</button>
+        <button onclick="exportData()">تصدير نسخة احتياطية</button>
+        <button onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+      
+      <div id="records"></div>
+      
+      <p class="small">تنبيه: هذه قاعدة بيانات محلية بسيطة وليست خدمة سحابية. لا تحفظ بيانات حساسة هنا.</p>
+    </section>
+  </main>
+
+  <footer>
+    تم إعداد هذا الأرشيف لتوثيق التعلم والذكريات – معسكر القرش<br>
+    إعداد: ياسمين رضا الفار
+  </footer>
+</div>
+
+<script>
+// كلمة المرور مخفية الآن (غير ظاهرة في الواجهة)
+const PASSWORD = 'Yasss000';
+
+function login() {
+  const input = document.getElementById('pass').value.trim();
+  const msg = document.getElementById('loginMsg');
+  
+  if (input === PASSWORD) {
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    renderRecords();
+    msg.textContent = '';
+    // يبدأ اللحن الهادئ بعد تسجيل الدخول الصحيح وبناءً على ضغطة المستخدم.
+    if (!musicOn) {
+      musicOn = true;
+      startMusic();
+      document.getElementById('musicBtn').textContent = 'Ⅱ إيقاف الموسيقى';
+    }
+  } else {
+    msg.textContent = 'كلمة المرور غير صحيحة.';
+    msg.className = 'small danger';
+    document.getElementById('pass').value = '';
+    document.getElementById('pass').focus();
+  }
+}
+
+// السماح بالدخول بالضغط على Enter
+document.getElementById('pass').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') login();
+});
+
+function showPage(n) {
+  document.querySelectorAll('.page').forEach((p, i) => {
+    p.classList.toggle('active', i === n);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// الساعة
+function tick() {
+  document.getElementById('clock').textContent = new Date().toLocaleString('ar-EG', {
+    dateStyle: 'full',
+    timeStyle: 'medium'
+  });
+}
+setInterval(tick, 1000);
+tick();
+
+// إدارة السجلات
+function getRecords() {
+  try {
+    return JSON.parse(localStorage.getItem('ershad_records') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function addRecord() {
+  const title = document.getElementById('recordTitle').value.trim();
+  const body = document.getElementById('recordBody').value.trim();
+  
+  if (!title || !body) {
+    alert('اكتب العنوان والتفاصيل أولًا.');
+    return;
+  }
+  
+  const records = getRecords();
+  records.unshift({
+    kind: document.getElementById('kind').value,
+    title,
+    body,
+    date: new Date().toLocaleString('ar-EG')
+  });
+  
+  localStorage.setItem('ershad_records', JSON.stringify(records));
+  document.getElementById('recordTitle').value = '';
+  document.getElementById('recordBody').value = '';
+  renderRecords();
+}
+
+function renderRecords() {
+  const root = document.getElementById('records');
+  if (!root) return;
+  
+  const records = getRecords();
+  root.innerHTML = records.length ? '' : '<p class="small">لا توجد سجلات حتى الآن.</p>';
+  
+  records.forEach((r, i) => {
+    const d = document.createElement('div');
+    d.className = 'tile';
+    
+    const h = document.createElement('h3');
+    h.textContent = r.title + ' – ' + r.kind;
+    
+    const p = document.createElement('p');
+    p.textContent = r.body;
+    
+    const s = document.createElement('small');
+    s.className = 'small';
+    s.textContent = r.date;
+    
+    const b = document.createElement('button');
+    b.textContent = 'حذف';
+    b.onclick = () => {
+      if (confirm('هل تريد حذف هذا السجل؟')) {
+        const x = getRecords();
+        x.splice(i, 1);
+        localStorage.setItem('ershad_records', JSON.stringify(x));
+        renderRecords();
+      }
+    };
+    
+    d.append(h, p, s, b);
+    root.append(d);
+  });
+}
+
+function exportData() {
+  const data = getRecords();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'نسخة-احتياطية-معسكر-القرش.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// الموسيقى المحيطة (لحن أصلي هادئ)
+let audioCtx = null;
+let master = null;
+let musicOn = false;
+let volume = 0.12;
+
+function startMusic() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  master = audioCtx.createGain();
+  master.gain.value = volume;
+  master.connect(audioCtx.destination);
+  
+  // لحن محيطي أصلي هادئ، مؤلف برمجيًا
+  const notes = [220, 261.63, 329.63, 392, 329.63, 261.63, 196, 246.94, 293.66, 369.99, 293.66, 246.94];
+  let idx = 0;
+  
+  function chord() {
+    if (!musicOn) return;
+    const base = notes[idx % notes.length];
+    [1, 1.25, 1.5].forEach((ratio, j) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = base * ratio;
+      g.gain.setValueAtTime(0, audioCtx.currentTime);
+      g.gain.linearRampToValueAtTime(0.12 / (j + 1), audioCtx.currentTime + 1.8);
+      g.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 5.5);
+      o.connect(g);
+      g.connect(master);
+      o.start();
+      o.stop(audioCtx.currentTime + 5.6);
+    });
+    idx++;
+    setTimeout(chord, 5200);
+  }
+  chord();
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (!musicOn) {
+    musicOn = true;
+    startMusic();
+    btn.textContent = 'Ⅱ إيقاف الموسيقى';
+  } else {
+    musicOn = false;
+    if (master) master.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
+    btn.textContent = '▶ تشغيل الموسيقى الهادئة';
+  }
+}
+
+function changeVolume(delta) {
+  volume = Math.max(0, Math.min(0.5, volume + delta));
+  if (master && audioCtx) {
+    master.gain.setTargetAtTime(volume, audioCtx.currentTime, 0.1);
+  }
+}
+</script>
+</body>
+</html>
